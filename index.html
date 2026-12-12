@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Шаурмечная</title>
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/base.css">
+
+  <link rel="stylesheet" href="css/test.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="brand" href="#home">🌯 Шаурмечная</a>
+
+    <nav class="nav">
+      <a href="#menu"> Меню</a>
+      <a href="#order">Заказ</a>
+      <a href="#chat"> Помощник</a>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--ghost" href="#login">Войти</a>
+      <a class="btn btn--cart" href="#cart">Корзина <span class="badge">0</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="screen"><h1>Шаурмечная</h1></section>
+
+    <section id="menu" class="screen">
+      <h1>Меню</h1>
+      <ul class="dishes">
+        <li><a href="#dish-1">Шаурма классическая</a></li>
+        <li><a href="#dish-2">Шаурма с candy</a></li>
+      </ul>
+
+      <div id="dish-1" class="dish-detail">
+        <h2>Шаурма классическая</h2>
+        <p>Лаваш, курица, соус. 250 ₽</p>
+        <a href="#menu">Закрыть</a>
+      </div>
+
+      <div id="dish-2" class="dish-detail">
+        <h2>Шаурма с тараканами</h2>
+        <p>Для ценителей. 199 ₽</p>
+        <a href="#menu">Закрыть</a>
+      </div>
+    </section>
+
+    <section id="order" class="screen"><h1>Заказ</h1></section>
+    <section id="chat" class="screen"><h1>Помощник</h1></section>
+
+    <section id="login" class="screen">
+      <h1>Вход</h1>
+      <form>
+        <label>Логин <input type="text" name="login"></label>
+        <label>Пароль <input type="password" name="pass"></label>
+        <button class="btn btn--cart" type="submit">Войти</button>
+      </form>
+    </section>
+
+    <section id="cart" class="screen"><h1>Корзина</h1></section>
+  </main>
+
+
+  <footer class="footer">
+    <p class="nav">© 2026 Шаурмечная</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

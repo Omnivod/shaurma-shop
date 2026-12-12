@@ -1,0 +1,53 @@
+:root {
+    --dark: #1c1c1c;
+    --accent: #e8a33d;
+    --gap: 16px;
+
+    --bg: #d5d5d5;
+    --surface: #fff;
+    --line: #e0e0e0;
+    --muted: #555;
+}
+
+* { 
+    box-sizing: border-box; 
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, Arial, sans-serif;
+    line-height: 1.5;
+    background-color: var(--bg);
+}
+
+.btn {
+    font: inherit;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn--ghost {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #666;
+}
+
+.btn--cart {
+    background: var(--accent);
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.badge {
+    display: inline-block;
+    min-width: 20px;
+    margin-left: 6px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: var(--dark);
+    color: #fff;
+    font-size: 13px;
+    text-align: center;
+}
