@@ -4,6 +4,7 @@
     margin: 0 auto;
     padding: 48px 20px;
     text-align: center;
+    color: #f2f2f2;
 }
 
 .screen h1 { margin: 0 0 32px; font-size: 32px; }
@@ -19,34 +20,84 @@
 }
 
 .dishes a {
+    position: relative;
     display: block;
     padding: 24px 16px;
-    border: 1px solid var(--line);
+    border: 1px solid #2a2a2a;
     border-radius: 10px;
-    background: var(--surface);
-    color: var(--dark);
+    background: #111;
+    color: #f2f2f2;
     text-decoration: none;
     font-weight: 600;
+    overflow: hidden;
+}
+
+.dishes a::before,
+.dishes a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.dishes a::before {
+    background:
+        linear-gradient(90deg, transparent, #ff7a00, transparent) top left / 40% 2px no-repeat,
+        linear-gradient(270deg, transparent, #ff7a00, transparent) bottom right / 40% 2px no-repeat;
+    animation: shawarma-run-x 2.8s linear infinite;
+}
+
+.dishes a::after {
+    background:
+        linear-gradient(180deg, transparent, #ff7a00, transparent) top right / 2px 40% no-repeat,
+        linear-gradient(0deg, transparent, #ff7a00, transparent) bottom left / 2px 40% no-repeat;
+    animation: shawarma-run-y 2.8s linear infinite;
 }
 
 .dishes a:hover {
-    border-color: var(--accent);
-    background: var(--surface-hover);
+    border-color: #ff7a00;
+    background: #1a1a1a;
+}
+
+.dishes a:hover::before,
+.dishes a:hover::after {
+    opacity: 1;
 }
 
 .dish-detail {
+    position: relative;
     display: none;
     max-width: 420px;
     margin: 0 auto 16px;
     padding: 24px;
-    border: 1px solid var(--line);
+    border: 1px solid #2a2a2a;
     border-radius: 10px;
-    background: var(--surface);
+    background: #111;
     text-align: left;
+    color: #f2f2f2;
+    overflow: hidden;
 }
 
-.dish-detail p { margin: 0 0 16px; color: var(--muted); }
-.dish-detail a { color: var(--accent); font-weight: 600; }
+.dish-detail::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, transparent, #ff7a00, transparent) top left / 40% 2px no-repeat,
+        linear-gradient(270deg, transparent, #ff7a00, transparent) bottom right / 40% 2px no-repeat,
+        linear-gradient(180deg, transparent, #ff7a00, transparent) top right / 2px 40% no-repeat,
+        linear-gradient(0deg, transparent, #ff7a00, transparent) bottom left / 2px 40% no-repeat;
+    animation: shawarma-run-x 2.8s linear infinite,
+               shawarma-run-y 2.8s linear infinite;
+}
+
+.dish-detail p { margin: 0 0 16px; color: #a0a0a0; }
+.dish-detail a { color: #ff7a00; font-weight: 600; }
 
 .login-form {
     display: flex;
@@ -64,28 +115,68 @@
     width: 100%;
     text-align: left;
     font-size: 14px;
-    color: var(--muted);
+    color: #a0a0a0;
 }
 
 .login-form input {
     font: inherit;
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid var(--line);
+    border: 1px solid #2a2a2a;
     border-radius: 6px;
-    background: var(--surface);
+    background: #111;
+    color: #f2f2f2;
 }
 
 .login-form input:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid #ff7a00;
     outline-offset: 1px;
     border-color: transparent;
 }
 
-.login-form button { width: 100%; margin-top: 4px; }
+.login-form button {
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px 12px;
+    border: 1px solid #ff7a00;
+    border-radius: 6px;
+    background: transparent;
+    color: #ff7a00;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.login-form button:hover {
+    background: #ff7a00;
+    color: #111;
+}
+
+main {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    width: 100%;
+    background: #000;
+}
 
 .screen:target { display: block; }
+
 main:not(:has(:target)) #home { display: block; }
 main:has(.dish-detail:target) #menu { display: block; }
 
 .dish-detail:target { display: block; }
+
+@keyframes shawarma-run-x {
+    0%   { background-position: top left, bottom right; }
+    50%  { background-position: top right, bottom left; }
+    100% { background-position: top left, bottom right; }
+}
+
+@keyframes shawarma-run-y {
+    0%   { background-position: top right, bottom left; }
+    50%  { background-position: bottom right, top left; }
+    100% { background-position: top right, bottom left; }
+}
